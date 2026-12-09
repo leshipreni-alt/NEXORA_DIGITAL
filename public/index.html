@@ -3,55 +3,772 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NEXORA DIGITAL - Professional websites, booking systems and digital business solutions.">
+
+<meta name="description" content="NEXORA DIGITAL - Websites, online booking systems, e-commerce and digital business solutions.">
+
 <title>NEXORA DIGITAL | Digital Solutions</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#080d18;color:#fff}
-header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b2940}
-.logo{font-size:24px;font-weight:bold;letter-spacing:2px}
-.logo span{color:#3987ff}
-nav a{color:#ccc;text-decoration:none;margin-left:22px}
-nav a:hover{color:#3987ff}
-.hero{text-align:center;padding:110px 20px}
-.hero h1{font-size:56px;margin-bottom:20px}
-.hero h1 span{color:#3987ff}
-.hero p{color:#aab5c8;font-size:18px;line-height:1.7;max-width:650px;margin:auto}
-.btn{display:inline-block;background:#2878f5;color:#fff;padding:15px 28px;border:0;border-radius:7px;font-size:15px;font-weight:bold;text-decoration:none;cursor:pointer;margin-top:22px}
-.btn:hover{background:#1764db}
-.btn:disabled{opacity:.6;cursor:wait}
-section{padding:75px 8%;text-align:center}
-h2{font-size:34px;margin-bottom:18px}
-.subtitle{color:#aab5c8;margin-bottom:38px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.card{background:#111c2e;padding:30px 22px;border:1px solid #24334d;border-radius:12px}
-.card h3{color:#5a9cff;margin-bottom:15px}
-.card p{color:#aab5c8;line-height:1.7}
-.price{font-size:36px;font-weight:bold;margin:20px 0}
-.price span{font-size:14px;color:#aab5c8}
-.card ul{list-style:none;color:#aab5c8;line-height:2;margin:20px 0}
-.card button{width:100%}
-.form-box{max-width:700px;margin:auto;background:#111c2e;padding:30px;border:1px solid #24334d;border-radius:12px;text-align:left}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{margin-bottom:18px}
-label{display:block;margin-bottom:8px;color:#dce5f5;font-size:14px}
-input,select,textarea{width:100%;padding:14px;background:#080d18;border:1px solid #34445e;border-radius:7px;color:white;font-size:15px}
-textarea{min-height:110px;resize:vertical}
-#submitButton{display:block;width:100%;margin-top:15px;min-height:52px;font-size:16px}
-#orderMessage{text-align:center;margin-top:18px;line-height:1.6;overflow-wrap:anywhere}
-.success{color:#45d483}
-.error{color:#ff7777}
-footer{text-align:center;padding:30px;color:#77849a;border-top:1px solid #1b2940}
-@media(max-width:600px){
-header{padding:20px 5%}
-nav{display:none}
-.hero{padding:80px 20px}
-.hero h1{font-size:39px}
-section{padding:60px 5%}
-.form-grid{grid-template-columns:1fr}
-.form-box{padding:20px}
+:root{
+    --bg:#070b14;
+    --panel:#101827;
+    --panel2:#131f32;
+    --blue:#3987ff;
+    --cyan:#48d5ff;
+    --text:#f5f8ff;
+    --muted:#9baac0;
+    --border:rgba(143,171,210,.15);
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(38,113,255,.13),transparent 30%),
+        radial-gradient(circle at 90% 45%,rgba(34,183,255,.08),transparent 30%);
+    pointer-events:none;
+    z-index:-1;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font-family:inherit;
+}
+
+.container{
+    width:min(1160px,90%);
+    margin:auto;
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(7,11,20,.88);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+.navbar{
+    min-height:82px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:25px;
+    font-weight:700;
+    letter-spacing:-1px;
+    white-space:nowrap;
+}
+
+.logo span{
+    color:var(--blue);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav-links a{
+    color:#bdc9dc;
+    font-size:14px;
+    transition:.25s;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+.nav-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.lang-btn{
+    background:#111c2d;
+    border:1px solid var(--border);
+    color:white;
+    padding:10px 13px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.menu-btn{
+    display:none;
+    background:none;
+    border:0;
+    color:white;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* BUTTONS */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    background:linear-gradient(110deg,#2875f5,#43a2ff);
+    color:white;
+    padding:14px 23px;
+    border:0;
+    border-radius:9px;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+    transition:.25s;
+    box-shadow:0 8px 28px rgba(40,117,245,.18);
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 35px rgba(40,117,245,.32);
+}
+
+.btn:disabled{
+    opacity:.6;
+    cursor:wait;
+    transform:none;
+}
+
+.btn-outline{
+    background:transparent;
+    border:1px solid rgba(100,155,255,.45);
+    box-shadow:none;
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    padding:125px 0 110px;
+    text-align:center;
+}
+
+.hero-label{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:9px 16px;
+    background:rgba(48,126,255,.1);
+    border:1px solid rgba(65,145,255,.25);
+    border-radius:50px;
+    color:#8ebcff;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:30px;
+}
+
+.hero-label span{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#49d5ff;
+    box-shadow:0 0 12px #49d5ff;
+}
+
+.hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(42px,7vw,76px);
+    line-height:1.08;
+    letter-spacing:-3px;
+    max-width:900px;
+    margin:0 auto 25px;
+}
+
+.gradient-text{
+    background:linear-gradient(100deg,#4b91ff,#55d9ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:680px;
+    margin:auto;
+    color:var(--muted);
+    font-size:17px;
+    line-height:1.8;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-top:35px;
+}
+
+.hero-bottom{
+    display:flex;
+    justify-content:center;
+    gap:45px;
+    flex-wrap:wrap;
+    margin-top:75px;
+}
+
+.hero-stat strong{
+    display:block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:27px;
+    color:white;
+}
+
+.hero-stat span{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* GENERAL SECTIONS */
+
+section{
+    padding:95px 0;
+    scroll-margin-top:85px;
+}
+
+.section-heading{
+    text-align:center;
+    max-width:720px;
+    margin:0 auto 50px;
+}
+
+.eyebrow{
+    color:#60a5ff;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:15px;
+}
+
+.section-heading h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(31px,4vw,45px);
+    letter-spacing:-1.5px;
+    margin-bottom:16px;
+}
+
+.section-heading p{
+    color:var(--muted);
+    line-height:1.8;
+}
+
+/* SERVICES */
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.service-card{
+    position:relative;
+    background:linear-gradient(145deg,#121e30,#0c1422);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:29px 25px;
+    transition:.3s;
+    overflow:hidden;
+}
+
+.service-card::before{
+    content:"";
+    position:absolute;
+    width:120px;
+    height:120px;
+    right:-70px;
+    top:-70px;
+    background:rgba(47,126,255,.12);
+    filter:blur(25px);
+    border-radius:50%;
+}
+
+.service-card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(68,147,255,.5);
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+.service-icon{
+    width:52px;
+    height:52px;
+    display:grid;
+    place-items:center;
+    background:rgba(54,130,255,.13);
+    border:1px solid rgba(54,130,255,.2);
+    border-radius:13px;
+    font-size:24px;
+    margin-bottom:22px;
+}
+
+.service-card h3{
+    font-size:18px;
+    margin-bottom:12px;
+}
+
+.service-card p{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.75;
+}
+
+/* PROCESS */
+
+.process-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.process-card{
+    padding:25px;
+    border-left:2px solid #347ef0;
+    background:linear-gradient(100deg,rgba(24,43,69,.65),transparent);
+}
+
+.process-number{
+    color:#55a1ff;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:17px;
+}
+
+.process-card h3{
+    margin-bottom:10px;
+    font-size:17px;
+}
+
+.process-card p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* PACKAGES */
+
+.packages-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    align-items:stretch;
+}
+
+.package-card{
+    position:relative;
+    background:linear-gradient(150deg,#121e30,#0d1523);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:35px 27px;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+}
+
+.package-card.featured{
+    border-color:#438eff;
+    box-shadow:0 0 45px rgba(45,124,255,.13);
+    transform:translateY(-9px);
+}
+
+.popular{
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform:translateX(-50%);
+    background:linear-gradient(90deg,#2875f5,#42b9ff);
+    padding:7px 17px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.package-card h3{
+    font-size:19px;
+    letter-spacing:1px;
+}
+
+.package-description{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:10px;
+    line-height:1.6;
+    min-height:42px;
+}
+
+.price{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:42px;
+    font-weight:700;
+    margin:23px 0 5px;
+}
+
+.price span{
+    font-family:'DM Sans',sans-serif;
+    font-size:13px;
+    color:var(--muted);
+    font-weight:400;
+}
+
+.package-divider{
+    border:0;
+    border-top:1px solid var(--border);
+    margin:23px 0;
+}
+
+.package-card ul{
+    list-style:none;
+    flex:1;
+    margin-bottom:28px;
+}
+
+.package-card li{
+    color:#b6c4d9;
+    font-size:13px;
+    margin-bottom:15px;
+    line-height:1.5;
+}
+
+.package-card li::before{
+    content:"✓";
+    color:#54a5ff;
+    font-weight:800;
+    margin-right:10px;
+}
+
+.package-card .btn{
+    width:100%;
+}
+
+/* ABOUT */
+
+.about-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+    background:linear-gradient(120deg,#121e30,#0d1421);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:45px;
+}
+
+.about-content h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:37px;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.about-content p{
+    color:var(--muted);
+    line-height:1.9;
+    font-size:15px;
+}
+
+.about-points{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:17px;
+}
+
+.about-point{
+    background:rgba(55,125,235,.08);
+    border:1px solid var(--border);
+    padding:20px;
+    border-radius:12px;
+}
+
+.about-point strong{
+    display:block;
+    font-size:16px;
+    margin-bottom:7px;
+}
+
+.about-point span{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+}
+
+/* CONTACT */
+
+.contact-section{
+    padding-bottom:110px;
+}
+
+.form-box{
+    max-width:790px;
+    margin:auto;
+    background:linear-gradient(145deg,#121e30,#0d1523);
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:38px;
+    box-shadow:0 20px 70px rgba(0,0,0,.2);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.field{
+    margin-bottom:19px;
+}
+
+label{
+    display:block;
+    color:#dce7f8;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:9px;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:15px;
+    background:#080e19;
+    border:1px solid #293b56;
+    border-radius:9px;
+    color:white;
+    font-family:inherit;
+    font-size:14px;
+    outline:none;
+    transition:.2s;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#438fff;
+    box-shadow:0 0 0 3px rgba(67,143,255,.1);
+}
+
+select option{
+    background:#101827;
+    color:white;
+}
+
+textarea{
+    min-height:125px;
+    resize:vertical;
+}
+
+#submitButton{
+    width:100%;
+    min-height:54px;
+    margin-top:5px;
+    font-size:15px;
+}
+
+#orderMessage{
+    text-align:center;
+    margin-top:18px;
+    line-height:1.6;
+    overflow-wrap:anywhere;
+    font-size:14px;
+}
+
+.success{
+    color:#45d483;
+}
+
+.error{
+    color:#ff7777;
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--border);
+    padding:35px 0;
+    background:#060a12;
+}
+
+.footer-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-brand{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:20px;
+    font-weight:700;
+}
+
+.footer-brand span{
+    color:var(--blue);
+}
+
+.footer-content p{
+    color:#77869c;
+    font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:15px;
+    }
+
+    .nav-links a{
+        font-size:12px;
+    }
+
+    .services-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .process-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about-box{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .navbar{
+        min-height:72px;
+    }
+
+    .logo{
+        font-size:21px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:72px;
+        left:0;
+        right:0;
+        padding:22px 6%;
+        background:#0b1220;
+        border-bottom:1px solid var(--border);
+        flex-direction:column;
+        align-items:flex-start;
+        gap:22px;
+    }
+
+    .nav-links.open{
+        display:flex;
+    }
+
+    .nav-links a{
+        font-size:15px;
+    }
+
+    .hero{
+        padding:90px 0 70px;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    .hero-bottom{
+        gap:25px;
+        margin-top:55px;
+    }
+
+    .hero-stat strong{
+        font-size:22px;
+    }
+
+    section{
+        padding:70px 0;
+    }
+
+    .services-grid,
+    .packages-grid,
+    .process-grid{
+        grid-template-columns:1fr;
+    }
+
+    .package-card.featured{
+        transform:none;
+        margin-top:12px;
+    }
+
+    .form-box{
+        padding:23px 17px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+        gap:0;
+    }
+
+    .about-box{
+        padding:25px 20px;
+    }
+
+    .about-content h2{
+        font-size:30px;
+    }
+
+    .about-points{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-content{
+        justify-content:center;
+        text-align:center;
+    }
+
 }
 </style>
 </head>
@@ -59,90 +776,370 @@ section{padding:60px 5%}
 <body>
 
 <header>
-<div class="logo">NEXORA<span> DIGITAL</span></div>
-<nav>
-<a href="#services">Services</a>
-<a href="#packages">Packages</a>
-<a href="#about">About</a>
-<a href="#order">Order Now</a>
+<div class="container navbar">
+
+<a href="#" class="logo">NEXORA<span> DIGITAL</span></a>
+
+<nav class="nav-links" id="navLinks">
+<a href="#services" data-i18n="navServices">Services</a>
+<a href="#packages" data-i18n="navPackages">Packages</a>
+<a href="#about" data-i18n="navAbout">About Us</a>
+<a href="#order" data-i18n="navContact">Contact</a>
 </nav>
+
+<div class="nav-actions">
+<button class="lang-btn" id="languageButton" type="button">🇦🇱 SQ</button>
+<a href="#order" class="btn" data-i18n="navStart">Get Started</a>
+<button class="menu-btn" id="menuButton" type="button" aria-label="Open menu">☰</button>
+</div>
+
+</div>
 </header>
 
+
+<!-- HERO -->
+
 <div class="hero">
-<h1>We Build <span>Digital Futures.</span></h1>
-<p>We help businesses grow with modern websites, smart booking systems and powerful digital solutions.</p>
-<a class="btn" href="#order">START YOUR PROJECT</a>
+<div class="container">
+
+<div class="hero-label">
+<span></span>
+<span data-i18n="heroLabel">DIGITAL SOLUTIONS FOR MODERN BUSINESSES</span>
 </div>
+
+<h1 data-i18n="heroTitle">
+We Build <span class="gradient-text">Digital Futures.</span>
+</h1>
+
+<p data-i18n="heroDescription">
+From professional websites to powerful business platforms, we create digital experiences that help your business grow.
+</p>
+
+<div class="hero-buttons">
+<a href="#order" class="btn" data-i18n="heroButton">START YOUR PROJECT →</a>
+<a href="#services" class="btn btn-outline" data-i18n="heroExplore">EXPLORE SERVICES</a>
+</div>
+
+<div class="hero-bottom">
+
+<div class="hero-stat">
+<strong>10+</strong>
+<span data-i18n="statServices">Digital Services</span>
+</div>
+
+<div class="hero-stat">
+<strong>100%</strong>
+<span data-i18n="statResponsive">Responsive Design</span>
+</div>
+
+<div class="hero-stat">
+<strong>24/7</strong>
+<span data-i18n="statAccess">Online Access</span>
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- SERVICES -->
 
 <section id="services">
-<h2>Our Services</h2>
-<p class="subtitle">Digital solutions designed to grow your business.</p>
-<div class="cards">
-<div class="card"><h3>Business Websites</h3><p>Modern, professional websites designed to make your business stand out.</p></div>
-<div class="card"><h3>Booking Systems</h3><p>Online reservations and management systems for your business.</p></div>
-<div class="card"><h3>Business Platforms</h3><p>Custom dashboards and tools to manage your daily operations.</p></div>
-<div class="card"><h3>Digital Automation</h3><p>Smart solutions that save time and simplify your workflow.</p></div>
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow" data-i18n="servicesEyebrow">WHAT WE DO</div>
+<h2 data-i18n="servicesTitle">Digital Solutions That Move You Forward</h2>
+<p data-i18n="servicesSubtitle">
+Everything your business needs to build a stronger online presence and operate smarter.
+</p>
+</div>
+
+<div class="services-grid">
+
+<div class="service-card">
+<div class="service-icon">🚗</div>
+<h3 data-i18n="service1Title">Rent-a-Car Websites</h3>
+<p data-i18n="service1Desc">Professional car rental websites with vehicle catalogs, availability, online booking and reservation management.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🏨</div>
+<h3 data-i18n="service2Title">Hotel & Accommodation</h3>
+<p data-i18n="service2Desc">Modern hotel websites with room presentations, booking requests, availability and contact information.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🍽️</div>
+<h3 data-i18n="service3Title">Restaurant Websites</h3>
+<p data-i18n="service3Desc">Digital menus, restaurant websites, table reservation requests and online ordering solutions.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🛒</div>
+<h3 data-i18n="service4Title">Online Stores</h3>
+<p data-i18n="service4Desc">E-commerce websites with product catalogs, shopping carts, order management and payment integration options.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🏢</div>
+<h3 data-i18n="service5Title">Business Websites</h3>
+<p data-i18n="service5Desc">Professional websites for companies, shops, freelancers and service providers.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">📅</div>
+<h3 data-i18n="service6Title">Online Booking Systems</h3>
+<p data-i18n="service6Desc">Booking solutions for appointments, rentals, beauty salons, activities and other services.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">📊</div>
+<h3 data-i18n="service7Title">Admin Dashboards</h3>
+<p data-i18n="service7Desc">Custom management panels to organize customers, orders, bookings and business information.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">⚙️</div>
+<h3 data-i18n="service8Title">Business Automation</h3>
+<p data-i18n="service8Desc">Automated emails, notifications and digital workflows that help reduce repetitive tasks.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🎨</div>
+<h3 data-i18n="service9Title">Branding & Design</h3>
+<p data-i18n="service9Desc">Modern visual identity, logo concepts, promotional graphics and professional digital presentation.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">📱</div>
+<h3 data-i18n="service10Title">Landing Pages</h3>
+<p data-i18n="service10Desc">High-impact landing pages designed to promote services, products and marketing campaigns.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">🔧</div>
+<h3 data-i18n="service11Title">Custom Business Platforms</h3>
+<p data-i18n="service11Desc">Tailor-made web applications and digital tools built around your business requirements.</p>
+</div>
+
+<div class="service-card">
+<div class="service-icon">💻</div>
+<h3 data-i18n="service12Title">Website Maintenance</h3>
+<p data-i18n="service12Desc">Technical updates, content changes and ongoing website support, according to your plan.</p>
+</div>
+
+</div>
 </div>
 </section>
+
+
+<!-- PROCESS -->
+
+<section>
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow" data-i18n="processEyebrow">HOW WE WORK</div>
+<h2 data-i18n="processTitle">From Idea to Digital Reality</h2>
+<p data-i18n="processSubtitle">A clear and simple process to bring your project to life.</p>
+</div>
+
+<div class="process-grid">
+
+<div class="process-card">
+<div class="process-number">01</div>
+<h3 data-i18n="process1Title">Tell Us Your Idea</h3>
+<p data-i18n="process1Desc">Share your business goals and what you want to achieve.</p>
+</div>
+
+<div class="process-card">
+<div class="process-number">02</div>
+<h3 data-i18n="process2Title">We Plan</h3>
+<p data-i18n="process2Desc">We define the right digital solution for your requirements.</p>
+</div>
+
+<div class="process-card">
+<div class="process-number">03</div>
+<h3 data-i18n="process3Title">We Build</h3>
+<p data-i18n="process3Desc">Your project is designed and developed with care.</p>
+</div>
+
+<div class="process-card">
+<div class="process-number">04</div>
+<h3 data-i18n="process4Title">Launch & Grow</h3>
+<p data-i18n="process4Desc">Your digital project goes live and supports your business.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- PACKAGES -->
 
 <section id="packages">
-<h2>Our Packages</h2>
-<p class="subtitle">Choose the solution that fits your business.</p>
+<div class="container">
 
-<div class="cards">
-
-<div class="card">
-<h3>BASIC</h3>
-<div class="price">€19 <span>/ month</span></div>
-<ul>
-<li>Professional website</li>
-<li>Up to 5 pages</li>
-<li>Mobile friendly design</li>
-<li>Contact information</li>
-<li>Basic maintenance</li>
-</ul>
-<button type="button" class="btn choose" data-package="Basic">CHOOSE BASIC</button>
+<div class="section-heading">
+<div class="eyebrow" data-i18n="packagesEyebrow">SIMPLE & TRANSPARENT</div>
+<h2 data-i18n="packagesTitle">Choose Your Growth Plan</h2>
+<p data-i18n="packagesSubtitle">Professional digital solutions with clear monthly pricing.</p>
 </div>
 
-<div class="card">
+<div class="packages-grid">
+
+<div class="package-card">
+
+<h3>STARTER</h3>
+
+<p class="package-description" data-i18n="starterDesc">
+Everything you need to establish your online presence.
+</p>
+
+<div class="price">€49.99 <span data-i18n="perMonth">/ month</span></div>
+
+<hr class="package-divider">
+
+<ul>
+<li data-i18n="starter1">Professional website</li>
+<li data-i18n="starter2">Up to 5 pages</li>
+<li data-i18n="starter3">Mobile-friendly design</li>
+<li data-i18n="starter4">Contact form</li>
+<li data-i18n="starter5">WhatsApp contact button</li>
+<li data-i18n="starter6">Basic maintenance</li>
+</ul>
+
+<button type="button" class="btn choose" data-package="Starter" data-i18n="starterButton">CHOOSE STARTER</button>
+
+</div>
+
+
+<div class="package-card featured">
+
+<div class="popular" data-i18n="popular">MOST POPULAR</div>
+
 <h3>PROFESSIONAL</h3>
-<div class="price">€39 <span>/ month</span></div>
+
+<p class="package-description" data-i18n="professionalDesc">
+More tools and functionality to manage your business.
+</p>
+
+<div class="price">€99.99 <span data-i18n="perMonth">/ month</span></div>
+
+<hr class="package-divider">
+
 <ul>
-<li>Everything in Basic</li>
-<li>Admin panel</li>
-<li>Online booking system</li>
-<li>Email notifications</li>
-<li>Content management</li>
+<li data-i18n="pro1">Everything in Starter</li>
+<li data-i18n="pro2">Up to 10 pages</li>
+<li data-i18n="pro3">Admin dashboard</li>
+<li data-i18n="pro4">Online booking requests</li>
+<li data-i18n="pro5">Email notifications</li>
+<li data-i18n="pro6">Content management</li>
 </ul>
-<button type="button" class="btn choose" data-package="Professional">CHOOSE PROFESSIONAL</button>
+
+<button type="button" class="btn choose" data-package="Professional" data-i18n="proButton">CHOOSE PROFESSIONAL</button>
+
 </div>
 
-<div class="card">
+
+<div class="package-card">
+
 <h3>BUSINESS</h3>
-<div class="price">€69 <span>/ month</span></div>
+
+<p class="package-description" data-i18n="businessDesc">
+A more complete digital solution for growing businesses.
+</p>
+
+<div class="price">€149.99 <span data-i18n="perMonth">/ month</span></div>
+
+<hr class="package-divider">
+
 <ul>
-<li>Everything in Professional</li>
-<li>Advanced dashboard</li>
-<li>Customer management</li>
-<li>Reports and statistics</li>
-<li>Business automation</li>
+<li data-i18n="business1">Everything in Professional</li>
+<li data-i18n="business2">Up to 20 pages</li>
+<li data-i18n="business3">Advanced dashboard</li>
+<li data-i18n="business4">Customer management</li>
+<li data-i18n="business5">Reports and statistics</li>
+<li data-i18n="business6">Business automation</li>
 </ul>
-<button type="button" class="btn choose" data-package="Business">CHOOSE BUSINESS</button>
+
+<button type="button" class="btn choose" data-package="Business" data-i18n="businessButton">CHOOSE BUSINESS</button>
+
 </div>
 
+</div>
 </div>
 </section>
+
+
+<!-- ABOUT -->
 
 <section id="about">
-<h2>About NEXORA</h2>
-<p style="color:#aab5c8;line-height:1.8;max-width:700px;margin:auto">
-NEXORA DIGITAL is a digital solutions company focused on helping businesses move forward through technology, innovation and professional online experiences.
+<div class="container">
+
+<div class="about-box">
+
+<div class="about-content">
+
+<div class="eyebrow" data-i18n="aboutEyebrow">ABOUT NEXORA</div>
+
+<h2 data-i18n="aboutTitle">
+Technology That Works For Your Business.
+</h2>
+
+<p data-i18n="aboutDescription">
+NEXORA DIGITAL creates modern websites, booking systems and custom digital solutions for businesses that want to grow. Our goal is to make technology practical, accessible and useful for everyday business operations.
 </p>
+
+<br>
+
+<a href="#order" class="btn" data-i18n="aboutButton">LET'S WORK TOGETHER →</a>
+
+</div>
+
+<div class="about-points">
+
+<div class="about-point">
+<strong data-i18n="point1Title">Modern Design</strong>
+<span data-i18n="point1Desc">Clean and professional digital experiences.</span>
+</div>
+
+<div class="about-point">
+<strong data-i18n="point2Title">Mobile Ready</strong>
+<span data-i18n="point2Desc">Designed for phones, tablets and computers.</span>
+</div>
+
+<div class="about-point">
+<strong data-i18n="point3Title">Smart Systems</strong>
+<span data-i18n="point3Desc">Tools that simplify everyday operations.</span>
+</div>
+
+<div class="about-point">
+<strong data-i18n="point4Title">Personal Support</strong>
+<span data-i18n="point4Desc">Solutions shaped around your requirements.</span>
+</div>
+
+</div>
+
+</div>
+</div>
 </section>
 
-<section id="order">
-<h2>Start Your Project</h2>
-<p class="subtitle">Tell us about your business and what you need. We will contact you.</p>
+
+<!-- CONTACT -->
+
+<section id="order" class="contact-section">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow" data-i18n="contactEyebrow">LET'S BUILD SOMETHING</div>
+<h2 data-i18n="contactTitle">Start Your Project Today</h2>
+<p data-i18n="contactSubtitle">
+Tell us what your business needs. We will review your request and contact you.
+</p>
+</div>
 
 <div class="form-box">
 
@@ -151,70 +1148,101 @@ NEXORA DIGITAL is a digital solutions company focused on helping businesses move
 <div class="form-grid">
 
 <div class="field">
-<label for="full_name">Full Name *</label>
+<label for="full_name" data-i18n="labelName">Full Name *</label>
 <input id="full_name" name="full_name" type="text" required placeholder="Your full name">
 </div>
 
 <div class="field">
-<label for="company_name">Business Name</label>
+<label for="company_name" data-i18n="labelCompany">Business Name</label>
 <input id="company_name" name="company_name" type="text" placeholder="Your business name">
 </div>
 
 <div class="field">
-<label for="email">Email Address *</label>
+<label for="email" data-i18n="labelEmail">Email Address *</label>
 <input id="email" name="email" type="email" required placeholder="your@email.com">
 </div>
 
 <div class="field">
-<label for="phone">Phone Number</label>
+<label for="phone" data-i18n="labelPhone">Phone Number</label>
 <input id="phone" name="phone" type="tel" placeholder="+39 ...">
 </div>
 
 </div>
 
+
 <div class="field">
-<label for="service">What service do you need? *</label>
+<label for="service" data-i18n="labelService">What service do you need? *</label>
+
 <select id="service" name="service" required>
-<option value="">Choose a service</option>
-<option>Business Website</option>
-<option>Booking System</option>
-<option>Business Platform</option>
-<option>Digital Automation</option>
-<option>Other / Custom Project</option>
+<option value="" data-i18n="chooseService">Choose a service</option>
+<option value="Rent-a-Car Website" data-i18n="optionRent">Rent-a-Car Website</option>
+<option value="Hotel Website" data-i18n="optionHotel">Hotel Website</option>
+<option value="Restaurant Website" data-i18n="optionRestaurant">Restaurant Website</option>
+<option value="Online Store" data-i18n="optionStore">Online Store</option>
+<option value="Business Website" data-i18n="optionBusiness">Business Website</option>
+<option value="Online Booking System" data-i18n="optionBooking">Online Booking System</option>
+<option value="Admin Dashboard" data-i18n="optionAdmin">Admin Dashboard</option>
+<option value="Business Automation" data-i18n="optionAutomation">Business Automation</option>
+<option value="Branding & Design" data-i18n="optionBranding">Branding & Design</option>
+<option value="Landing Page" data-i18n="optionLanding">Landing Page</option>
+<option value="Custom Business Platform" data-i18n="optionCustom">Custom Business Platform</option>
+<option value="Website Maintenance" data-i18n="optionMaintenance">Website Maintenance</option>
+<option value="Other / Custom Project" data-i18n="optionOther">Other / Custom Project</option>
 </select>
+
 </div>
 
+
 <div class="field">
-<label for="packageSelect">Choose your package</label>
+<label for="packageSelect" data-i18n="labelPackage">Choose your package</label>
+
 <select id="packageSelect" name="package_name">
-<option value="">Not sure yet</option>
-<option>Basic</option>
-<option>Professional</option>
-<option>Business</option>
-<option>Custom Project</option>
+<option value="" data-i18n="notSure">Not sure yet</option>
+<option value="Starter">STARTER</option>
+<option value="Professional">PROFESSIONAL</option>
+<option value="Business">BUSINESS</option>
+<option value="Custom Project" data-i18n="customProject">Custom Project</option>
 </select>
+
 </div>
+
 
 <div class="field">
-<label for="project_message">Tell us about your project</label>
-<textarea id="project_message" name="message" placeholder="Describe what you need for your business..."></textarea>
+<label for="project_message" data-i18n="labelMessage">Tell us about your project</label>
+
+<textarea id="project_message" name="message" data-i18n-placeholder="messagePlaceholder" placeholder="Describe what you need for your business..."></textarea>
 </div>
 
-<button id="submitButton" type="submit" class="btn">
-SEND MY ORDER
+
+<button id="submitButton" type="submit" class="btn" data-i18n="sendButton">
+SEND MY REQUEST →
 </button>
 
 <p id="orderMessage" role="status" aria-live="polite"></p>
 
 </form>
 </div>
+</div>
 </section>
 
+
+<!-- FOOTER -->
+
 <footer>
-© 2026 NEXORA DIGITAL. All rights reserved.
+<div class="container footer-content">
+
+<div class="footer-brand">NEXORA<span> DIGITAL</span></div>
+
+<p>© 2026 NEXORA DIGITAL. <span data-i18n="rights">All rights reserved.</span></p>
+
+<p data-i18n="footerTagline">Digital Solutions. Real Growth.</p>
+
+</div>
 </footer>
 
-<!-- EmailJS Library -->
+
+<!-- EMAILJS -->
+
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <script>
@@ -235,20 +1263,389 @@ emailjs.init({
     publicKey: EMAILJS_PUBLIC_KEY
 });
 
+
+/* TRANSLATIONS */
+
+const translations = {
+
+en:{
+
+navServices:"Services",
+navPackages:"Packages",
+navAbout:"About Us",
+navContact:"Contact",
+navStart:"Get Started",
+
+heroLabel:"DIGITAL SOLUTIONS FOR MODERN BUSINESSES",
+heroTitle:'We Build <span class="gradient-text">Digital Futures.</span>',
+heroDescription:"From professional websites to powerful business platforms, we create digital experiences that help your business grow.",
+heroButton:"START YOUR PROJECT →",
+heroExplore:"EXPLORE SERVICES",
+
+statServices:"Digital Services",
+statResponsive:"Responsive Design",
+statAccess:"Online Access",
+
+servicesEyebrow:"WHAT WE DO",
+servicesTitle:"Digital Solutions That Move You Forward",
+servicesSubtitle:"Everything your business needs to build a stronger online presence and operate smarter.",
+
+service1Title:"Rent-a-Car Websites",
+service1Desc:"Professional car rental websites with vehicle catalogs, availability, online booking and reservation management.",
+service2Title:"Hotel & Accommodation",
+service2Desc:"Modern hotel websites with room presentations, booking requests, availability and contact information.",
+service3Title:"Restaurant Websites",
+service3Desc:"Digital menus, restaurant websites, table reservation requests and online ordering solutions.",
+service4Title:"Online Stores",
+service4Desc:"E-commerce websites with product catalogs, shopping carts, order management and payment integration options.",
+service5Title:"Business Websites",
+service5Desc:"Professional websites for companies, shops, freelancers and service providers.",
+service6Title:"Online Booking Systems",
+service6Desc:"Booking solutions for appointments, rentals, beauty salons, activities and other services.",
+service7Title:"Admin Dashboards",
+service7Desc:"Custom management panels to organize customers, orders, bookings and business information.",
+service8Title:"Business Automation",
+service8Desc:"Automated emails, notifications and digital workflows that help reduce repetitive tasks.",
+service9Title:"Branding & Design",
+service9Desc:"Modern visual identity, logo concepts, promotional graphics and professional digital presentation.",
+service10Title:"Landing Pages",
+service10Desc:"High-impact landing pages designed to promote services, products and marketing campaigns.",
+service11Title:"Custom Business Platforms",
+service11Desc:"Tailor-made web applications and digital tools built around your business requirements.",
+service12Title:"Website Maintenance",
+service12Desc:"Technical updates, content changes and ongoing website support, according to your plan.",
+
+processEyebrow:"HOW WE WORK",
+processTitle:"From Idea to Digital Reality",
+processSubtitle:"A clear and simple process to bring your project to life.",
+process1Title:"Tell Us Your Idea",
+process1Desc:"Share your business goals and what you want to achieve.",
+process2Title:"We Plan",
+process2Desc:"We define the right digital solution for your requirements.",
+process3Title:"We Build",
+process3Desc:"Your project is designed and developed with care.",
+process4Title:"Launch & Grow",
+process4Desc:"Your digital project goes live and supports your business.",
+
+packagesEyebrow:"SIMPLE & TRANSPARENT",
+packagesTitle:"Choose Your Growth Plan",
+packagesSubtitle:"Professional digital solutions with clear monthly pricing.",
+perMonth:"/ month",
+popular:"MOST POPULAR",
+
+starterDesc:"Everything you need to establish your online presence.",
+starter1:"Professional website",
+starter2:"Up to 5 pages",
+starter3:"Mobile-friendly design",
+starter4:"Contact form",
+starter5:"WhatsApp contact button",
+starter6:"Basic maintenance",
+starterButton:"CHOOSE STARTER",
+
+professionalDesc:"More tools and functionality to manage your business.",
+pro1:"Everything in Starter",
+pro2:"Up to 10 pages",
+pro3:"Admin dashboard",
+pro4:"Online booking requests",
+pro5:"Email notifications",
+pro6:"Content management",
+proButton:"CHOOSE PROFESSIONAL",
+
+businessDesc:"A more complete digital solution for growing businesses.",
+business1:"Everything in Professional",
+business2:"Up to 20 pages",
+business3:"Advanced dashboard",
+business4:"Customer management",
+business5:"Reports and statistics",
+business6:"Business automation",
+businessButton:"CHOOSE BUSINESS",
+
+aboutEyebrow:"ABOUT NEXORA",
+aboutTitle:"Technology That Works For Your Business.",
+aboutDescription:"NEXORA DIGITAL creates modern websites, booking systems and custom digital solutions for businesses that want to grow. Our goal is to make technology practical, accessible and useful for everyday business operations.",
+aboutButton:"LET'S WORK TOGETHER →",
+
+point1Title:"Modern Design",
+point1Desc:"Clean and professional digital experiences.",
+point2Title:"Mobile Ready",
+point2Desc:"Designed for phones, tablets and computers.",
+point3Title:"Smart Systems",
+point3Desc:"Tools that simplify everyday operations.",
+point4Title:"Personal Support",
+point4Desc:"Solutions shaped around your requirements.",
+
+contactEyebrow:"LET'S BUILD SOMETHING",
+contactTitle:"Start Your Project Today",
+contactSubtitle:"Tell us what your business needs. We will review your request and contact you.",
+
+labelName:"Full Name *",
+labelCompany:"Business Name",
+labelEmail:"Email Address *",
+labelPhone:"Phone Number",
+labelService:"What service do you need? *",
+chooseService:"Choose a service",
+labelPackage:"Choose your package",
+notSure:"Not sure yet",
+customProject:"Custom Project",
+labelMessage:"Tell us about your project",
+messagePlaceholder:"Describe what you need for your business...",
+sendButton:"SEND MY REQUEST →",
+
+optionRent:"Rent-a-Car Website",
+optionHotel:"Hotel Website",
+optionRestaurant:"Restaurant Website",
+optionStore:"Online Store",
+optionBusiness:"Business Website",
+optionBooking:"Online Booking System",
+optionAdmin:"Admin Dashboard",
+optionAutomation:"Business Automation",
+optionBranding:"Branding & Design",
+optionLanding:"Landing Page",
+optionCustom:"Custom Business Platform",
+optionMaintenance:"Website Maintenance",
+optionOther:"Other / Custom Project",
+
+rights:"All rights reserved.",
+footerTagline:"Digital Solutions. Real Growth."
+
+},
+
+sq:{
+
+navServices:"Shërbimet",
+navPackages:"Paketat",
+navAbout:"Rreth Nesh",
+navContact:"Kontakt",
+navStart:"Fillo Projektin",
+
+heroLabel:"ZGJIDHJE DIGJITALE PËR BIZNESE MODERNE",
+heroTitle:'Ne Ndërtojmë <span class="gradient-text">Të Ardhmen Digjitale.</span>',
+heroDescription:"Nga faqet profesionale të internetit deri te platformat e avancuara të biznesit, krijojmë zgjidhje digjitale që ndihmojnë biznesin tuaj të rritet.",
+heroButton:"FILLONI PROJEKTIN →",
+heroExplore:"SHIKO SHËRBIMET",
+
+statServices:"Shërbime Digjitale",
+statResponsive:"Dizajn për Çdo Pajisje",
+statAccess:"Akses Online",
+
+servicesEyebrow:"ÇFARË OFROJMË",
+servicesTitle:"Zgjidhje Digjitale Që E Çojnë Biznesin Përpara",
+servicesSubtitle:"Gjithçka që i nevojitet biznesit tuaj për një prezencë më të fortë online dhe një menaxhim më të zgjuar.",
+
+service1Title:"Website për Makina me Qira",
+service1Desc:"Faqe profesionale për makina me qira, me katalog automjetesh, disponueshmëri, rezervime online dhe menaxhim rezervimesh.",
+service2Title:"Website për Hotele dhe Akomodim",
+service2Desc:"Faqe moderne për hotele me prezantim dhomash, kërkesa rezervimi, disponueshmëri dhe informacione kontakti.",
+service3Title:"Website për Restorante",
+service3Desc:"Menu digjitale, faqe restoranti, kërkesa për rezervim tavolinash dhe porosi online.",
+service4Title:"Dyqane Online",
+service4Desc:"Dyqane elektronike me katalog produktesh, shportë blerjesh, menaxhim porosish dhe mundësi integrimi pagesash.",
+service5Title:"Website për Biznese",
+service5Desc:"Faqe profesionale për kompani, dyqane, profesionistë dhe ofrues shërbimesh.",
+service6Title:"Sisteme Rezervimesh Online",
+service6Desc:"Sisteme rezervimi për takime, makina me qira, sallone bukurie, aktivitete dhe shërbime të tjera.",
+service7Title:"Panele Administrimi",
+service7Desc:"Panele të personalizuara për menaxhimin e klientëve, porosive, rezervimeve dhe të dhënave të biznesit.",
+service8Title:"Automatizim Biznesi",
+service8Desc:"Email-e automatike, njoftime dhe procese digjitale që reduktojnë punët e përsëritura.",
+service9Title:"Branding dhe Dizajn",
+service9Desc:"Identitet vizual modern, ide për logo, grafika promocionale dhe prezantim profesional digjital.",
+service10Title:"Landing Pages",
+service10Desc:"Faqe të dedikuara për promovimin e shërbimeve, produkteve dhe fushatave promocionale.",
+service11Title:"Platforma të Personalizuara",
+service11Desc:"Aplikacione web dhe mjete digjitale të ndërtuara sipas nevojave të biznesit tuaj.",
+service12Title:"Mirëmbajtje Website",
+service12Desc:"Përditësime teknike, ndryshime përmbajtjeje dhe mbështetje për faqen tuaj, sipas paketës.",
+
+processEyebrow:"SI PUNOJMË",
+processTitle:"Nga Ideja në Realitet Digjital",
+processSubtitle:"Një proces i qartë dhe i thjeshtë për të realizuar projektin tuaj.",
+process1Title:"Na Tregoni Id enë Tuaj",
+process1Desc:"Na tregoni objektivat e biznesit dhe çfarë dëshironi të arrini.",
+process2Title:"Ne Planifikojmë",
+process2Desc:"Përcaktojmë zgjidhjen digjitale të duhur për kërkesat tuaja.",
+process3Title:"Ne Ndërtojmë",
+process3Desc:"Projekti juaj dizajnohet dhe zhvillohet me kujdes.",
+process4Title:"Publikim dhe Rritje",
+process4Desc:"Projekti juaj publikohet online dhe mbështet biznesin tuaj.",
+
+packagesEyebrow:"TË THJESHTA DHE TRANSPARENTE",
+packagesTitle:"Zgjidhni Paketën e Duhur",
+packagesSubtitle:"Zgjidhje profesionale digjitale me çmime mujore të qarta.",
+perMonth:"/ muaj",
+popular:"MË E PËLQYERA",
+
+starterDesc:"Gjithçka që ju nevojitet për të krijuar prezencën tuaj online.",
+starter1:"Website profesional",
+starter2:"Deri në 5 faqe",
+starter3:"Dizajn për celular dhe kompjuter",
+starter4:"Formular kontakti",
+starter5:"Buton kontakti WhatsApp",
+starter6:"Mirëmbajtje bazë",
+starterButton:"ZGJIDH STARTER",
+
+professionalDesc:"Më shumë mjete dhe funksione për të menaxhuar biznesin tuaj.",
+pro1:"Gjithçka nga Starter",
+pro2:"Deri në 10 faqe",
+pro3:"Panel administrimi",
+pro4:"Kërkesa për rezervime online",
+pro5:"Njoftime me email",
+pro6:"Menaxhim përmbajtjeje",
+proButton:"ZGJIDH PROFESSIONAL",
+
+businessDesc:"Një zgjidhje më e plotë digjitale për bizneset në rritje.",
+business1:"Gjithçka nga Professional",
+business2:"Deri në 20 faqe",
+business3:"Panel administrimi i avancuar",
+business4:"Menaxhim klientësh",
+business5:"Raporte dhe statistika",
+business6:"Automatizim biznesi",
+businessButton:"ZGJIDH BUSINESS",
+
+aboutEyebrow:"RRETH NEXORA",
+aboutTitle:"Teknologji Që Punon Për Biznesin Tuaj.",
+aboutDescription:"NEXORA DIGITAL krijon faqe moderne interneti, sisteme rezervimesh dhe zgjidhje digjitale të personalizuara për bizneset që dëshirojnë të rriten. Qëllimi ynë është ta bëjmë teknologjinë praktike, të aksesueshme dhe të dobishme për aktivitetin e përditshëm të biznesit.",
+aboutButton:"LE TË PUNOJMË SË BASHKU →",
+
+point1Title:"Dizajn Modern",
+point1Desc:"Përvoja digjitale të pastra dhe profesionale.",
+point2Title:"Gati për Celular",
+point2Desc:"Dizajnuar për telefona, tableta dhe kompjuterë.",
+point3Title:"Sisteme Inteligjente",
+point3Desc:"Mjete që thjeshtojnë punën e përditshme.",
+point4Title:"Mbështetje Personale",
+point4Desc:"Zgjidhje të përshtatura sipas kërkesave tuaja.",
+
+contactEyebrow:"LE TË NDËRTOJMË DIÇKA",
+contactTitle:"Filloni Projektin Tuaj Sot",
+contactSubtitle:"Na tregoni çfarë i nevojitet biznesit tuaj. Ne do ta shqyrtojmë kërkesën dhe do t'ju kontaktojmë.",
+
+labelName:"Emri dhe Mbiemri *",
+labelCompany:"Emri i Biznesit",
+labelEmail:"Adresa Email *",
+labelPhone:"Numri i Telefonit",
+labelService:"Çfarë shërbimi ju nevojitet? *",
+chooseService:"Zgjidhni një shërbim",
+labelPackage:"Zgjidhni Paketën",
+notSure:"Nuk jam i sigurt ende",
+customProject:"Projekt i Personalizuar",
+labelMessage:"Na tregoni për projektin tuaj",
+messagePlaceholder:"Përshkruani çfarë ju nevojitet për biznesin tuaj...",
+sendButton:"DËRGO KËRKESËN →",
+
+optionRent:"Website për Makina me Qira",
+optionHotel:"Website për Hotel",
+optionRestaurant:"Website për Restorant",
+optionStore:"Dyqan Online",
+optionBusiness:"Website për Biznes",
+optionBooking:"Sistem Rezervimesh Online",
+optionAdmin:"Panel Administrimi",
+optionAutomation:"Automatizim Biznesi",
+optionBranding:"Branding dhe Dizajn",
+optionLanding:"Landing Page",
+optionCustom:"Platformë Biznesi e Personalizuar",
+optionMaintenance:"Mirëmbajtje Website",
+optionOther:"Tjetër / Projekt i Personalizuar",
+
+rights:"Të gjitha të drejtat e rezervuara.",
+footerTagline:"Zgjidhje Digjitale. Rritje Reale."
+
+}
+
+};
+
+
+/* LANGUAGE SYSTEM */
+
+let currentLanguage = "en";
+
+function changeLanguage(language){
+
+    currentLanguage = language;
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(function(element){
+
+        const key = element.dataset.i18n;
+
+        if(translations[language][key]){
+            element.innerHTML = translations[language][key];
+        }
+
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(element){
+
+        const key = element.dataset.i18nPlaceholder;
+
+        if(translations[language][key]){
+            element.placeholder = translations[language][key];
+        }
+
+    });
+
+    document.getElementById("languageButton").textContent =
+        language === "en" ? "🇦🇱 SQ" : "🇬🇧 EN";
+
+    document.getElementById("submitButton").textContent =
+        language === "en" ? "SEND MY REQUEST →" : "DËRGO KËRKESËN →";
+
+}
+
+document.getElementById("languageButton").addEventListener("click",function(){
+
+    changeLanguage(currentLanguage === "en" ? "sq" : "en");
+
+});
+
+
+/* MOBILE MENU */
+
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click",function(){
+
+    navLinks.classList.toggle("open");
+
+    menuButton.textContent =
+        navLinks.classList.contains("open") ? "✕" : "☰";
+
+});
+
+navLinks.querySelectorAll("a").forEach(function(link){
+
+    link.addEventListener("click",function(){
+
+        navLinks.classList.remove("open");
+        menuButton.textContent = "☰";
+
+    });
+
+});
+
+
+/* FORM */
+
 const form = document.getElementById("orderForm");
 const button = document.getElementById("submitButton");
 const message = document.getElementById("orderMessage");
 const packageSelect = document.getElementById("packageSelect");
 
+
 /* PACKAGE PRICES */
+
 const packagePrices = {
-    "Basic": "€19 / month",
-    "Professional": "€39 / month",
-    "Business": "€69 / month",
-    "Custom Project": "Price to be discussed"
+    "Starter":"€49.99 / month",
+    "Professional":"€99.99 / month",
+    "Business":"€149.99 / month",
+    "Custom Project":"Price to be discussed"
 };
 
-/* CHOOSE PACKAGE BUTTONS */
+
+/* CHOOSE PACKAGE */
+
 document.querySelectorAll(".choose").forEach(function(btn){
 
     btn.addEventListener("click",function(){
@@ -263,7 +1660,9 @@ document.querySelectorAll(".choose").forEach(function(btn){
 
 });
 
+
 /* SUBMIT ORDER */
+
 form.addEventListener("submit",async function(event){
 
     event.preventDefault();
@@ -271,34 +1670,42 @@ form.addEventListener("submit",async function(event){
     if(!form.reportValidity()) return;
 
     button.disabled = true;
-    button.textContent = "SENDING...";
+
+    button.textContent =
+        currentLanguage === "en" ? "SENDING..." : "DUKE DËRGUAR...";
 
     message.className = "";
-    message.textContent = "Sending your order...";
+
+    message.textContent =
+        currentLanguage === "en"
+        ? "Sending your request..."
+        : "Kërkesa juaj po dërgohet...";
 
     const data = new FormData(form);
 
     const order = {
 
-        full_name: String(data.get("full_name") || "").trim(),
+        full_name:String(data.get("full_name") || "").trim(),
 
-        company_name: String(data.get("company_name") || "").trim() || null,
+        company_name:String(data.get("company_name") || "").trim() || null,
 
-        email: String(data.get("email") || "").trim(),
+        email:String(data.get("email") || "").trim(),
 
-        phone: String(data.get("phone") || "").trim() || null,
+        phone:String(data.get("phone") || "").trim() || null,
 
-        service: String(data.get("service") || ""),
+        service:String(data.get("service") || ""),
 
-        package_name: String(data.get("package_name") || "") || null,
+        package_name:String(data.get("package_name") || "") || null,
 
-        message: String(data.get("message") || "").trim() || null
+        message:String(data.get("message") || "").trim() || null
 
     };
 
-    const packagePrice = packagePrices[order.package_name] || "To be discussed";
+    const packagePrice =
+        packagePrices[order.package_name] || "To be discussed";
 
-    try {
+
+    try{
 
         /* FIRST: SAVE ORDER IN SUPABASE */
 
@@ -326,59 +1733,76 @@ form.addEventListener("submit",async function(event){
 
         }
 
-        /* SECOND: SEND CONFIRMATION EMAIL */
 
-        try {
+        /* SECOND: SEND EMAIL CONFIRMATION */
+
+        try{
 
             await emailjs.send(
                 EMAILJS_SERVICE_ID,
                 EMAILJS_TEMPLATE_ID,
                 {
-                    full_name: order.full_name,
-                    email: order.email,
-                    company_name: order.company_name || "Not provided",
-                    service: order.service,
-                    package_name: order.package_name || "Not selected",
-                    package_price: packagePrice,
-                    phone: order.phone || "Not provided",
-                    message: order.message || "No additional details"
+                    full_name:order.full_name,
+                    email:order.email,
+                    company_name:order.company_name || "Not provided",
+                    service:order.service,
+                    package_name:order.package_name || "Not selected",
+                    package_price:packagePrice,
+                    phone:order.phone || "Not provided",
+                    message:order.message || "No additional details"
                 }
             );
 
             message.className = "success";
 
             message.textContent =
-                "Your order has been received successfully! A confirmation email has been sent to you. We will contact you soon.";
+                currentLanguage === "en"
+                ? "Your request has been received successfully! A confirmation email has been sent to you. We will contact you soon."
+                : "Kërkesa juaj u pranua me sukses! Ju kemi dërguar një email konfirmimi. Do t'ju kontaktojmë së shpejti.";
 
-        } catch(emailError){
+        }catch(emailError){
 
             console.error("EmailJS error:",emailError);
 
             message.className = "success";
 
             message.textContent =
-                "Your order was received successfully! However, the confirmation email could not be sent. We will contact you soon.";
+                currentLanguage === "en"
+                ? "Your request was received successfully! However, the confirmation email could not be sent. We will contact you soon."
+                : "Kërkesa juaj u pranua me sukses! Megjithatë, email-i i konfirmimit nuk u dërgua. Do t'ju kontaktojmë së shpejti.";
 
         }
 
         form.reset();
 
-    } catch(error){
+
+    }catch(error){
 
         console.error("Order error:",error);
 
         message.className = "error";
 
-        message.textContent = "Order error: " + error.message;
+        message.textContent =
+            (currentLanguage === "en" ? "Order error: " : "Gabim gjatë dërgimit: ")
+            + error.message;
 
-    } finally {
+    }finally{
 
         button.disabled = false;
-        button.textContent = "SEND MY ORDER";
+
+        button.textContent =
+            currentLanguage === "en"
+            ? "SEND MY REQUEST →"
+            : "DËRGO KËRKESËN →";
 
     }
 
 });
+
+
+/* INITIAL LANGUAGE */
+
+changeLanguage("en");
 
 })();
 </script>
