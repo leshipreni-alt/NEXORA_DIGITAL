@@ -6,24 +6,44 @@
 <title>NEXORA DIGITAL | Digital Solutions</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#080d18;color:white}
-header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b2940}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1b2940}
 .logo{font-size:25px;font-weight:bold;letter-spacing:2px}
 .logo span{color:#3987ff}
 nav a{color:#ccc;text-decoration:none;margin-left:25px}
-.hero{text-align:center;padding:120px 20px}
-.hero h1{font-size:60px;margin-bottom:20px}
+.hero{text-align:center;padding:110px 20px}
+.hero h1{font-size:58px;margin-bottom:20px}
 .hero h1 span{color:#3987ff}
-.hero p{color:#aab5c8;font-size:19px;max-width:650px;margin:auto;line-height:1.7}
-.btn{display:inline-block;margin-top:35px;background:#2878f5;color:white;padding:16px 30px;border-radius:7px;text-decoration:none;font-weight:bold}
-section{padding:70px 8%;text-align:center}
-h2{font-size:35px;margin-bottom:40px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{background:#111c2e;padding:35px 25px;border:1px solid #24334d;border-radius:12px}
+.hero p{color:#aab5c8;font-size:18px;max-width:650px;margin:auto;line-height:1.7}
+.btn{display:inline-block;margin-top:30px;background:#2878f5;color:white;padding:15px 28px;border-radius:7px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+section{padding:75px 8%;text-align:center}
+h2{font-size:35px;margin-bottom:18px}
+.subtitle{color:#aab5c8;margin-bottom:40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:#111c2e;padding:30px 22px;border:1px solid #24334d;border-radius:12px}
 .card h3{margin-bottom:15px;color:#5a9cff}
 .card p{color:#aab5c8;line-height:1.6}
+.price{font-size:35px;font-weight:bold;margin:20px 0}
+.price span{font-size:14px;color:#aab5c8}
+.card ul{list-style:none;color:#aab5c8;line-height:2;margin:20px 0}
+.card .btn{margin-top:10px}
+.form-box{max-width:700px;margin:auto;background:#111c2e;padding:35px;border:1px solid #24334d;border-radius:12px;text-align:left}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:18px}
+label{display:block;margin-bottom:8px;color:#dce5f5;font-size:14px}
+input,select,textarea{width:100%;padding:14px;background:#080d18;border:1px solid #34445e;border-radius:7px;color:white;font-size:15px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:1px solid #3987ff}
+.form-box button{width:100%;font-size:16px}
+#orderMessage{text-align:center;margin-top:18px;line-height:1.5}
 footer{text-align:center;padding:30px;color:#77849a;border-top:1px solid #1b2940}
-@media(max-width:600px){.hero h1{font-size:40px}nav{display:none}}
+@media(max-width:600px){
+.hero h1{font-size:40px}
+nav{display:none}
+.form-grid{grid-template-columns:1fr}
+.form-box{padding:22px}
+}
 </style>
 </head>
 <body>
@@ -31,40 +51,188 @@ footer{text-align:center;padding:30px;color:#77849a;border-top:1px solid #1b2940
 <div class="logo">NEXORA<span> DIGITAL</span></div>
 <nav>
 <a href="#services">Services</a>
+<a href="#packages">Packages</a>
 <a href="#about">About</a>
-<a href="#contact">Contact</a>
+<a href="#order">Order Now</a>
 </nav>
 </header>
-
 <div class="hero">
 <h1>We Build <span>Digital Futures.</span></h1>
 <p>We help businesses grow with modern websites, smart booking systems and powerful digital solutions.</p>
-<a class="btn" href="#contact">Start Your Project</a>
+<a class="btn" href="#order">START YOUR PROJECT</a>
 </div>
-
 <section id="services">
 <h2>Our Services</h2>
+<p class="subtitle">Digital solutions designed to grow your business.</p>
 <div class="cards">
-<div class="card"><h3>Business Websites</h3><p>Modern, professional websites designed to make your business stand out.</p></div>
-<div class="card"><h3>Booking Systems</h3><p>Online reservations and management systems for your business.</p></div>
-<div class="card"><h3>Business Platforms</h3><p>Custom dashboards and tools to manage your daily operations.</p></div>
-<div class="card"><h3>Digital Automation</h3><p>Smart solutions that save time and simplify your workflow.</p></div>
+<div class="card">
+<h3>Business Websites</h3>
+<p>Modern, professional websites designed to make your business stand out.</p>
+</div>
+<div class="card">
+<h3>Booking Systems</h3>
+<p>Online reservations and management systems for your business.</p>
+</div>
+<div class="card">
+<h3>Business Platforms</h3>
+<p>Custom dashboards and tools to manage your daily operations.</p>
+</div>
+<div class="card">
+<h3>Digital Automation</h3>
+<p>Smart solutions that save time and simplify your workflow.</p>
+</div>
 </div>
 </section>
-
+<section id="packages">
+<h2>Our Packages</h2>
+<p class="subtitle">Choose the solution that fits your business.</p>
+<div class="cards">
+<div class="card">
+<h3>BASIC</h3>
+<div class="price">€19 <span>/ month</span></div>
+<ul>
+<li>Professional website</li>
+<li>Up to 5 pages</li>
+<li>Mobile friendly design</li>
+<li>Contact information</li>
+<li>Basic maintenance</li>
+</ul>
+<button class="btn choose-package" data-package="Basic">CHOOSE BASIC</button>
+</div>
+<div class="card">
+<h3>PROFESSIONAL</h3>
+<div class="price">€39 <span>/ month</span></div>
+<ul>
+<li>Everything in Basic</li>
+<li>Admin panel</li>
+<li>Online booking system</li>
+<li>Email notifications</li>
+<li>Content management</li>
+</ul>
+<button class="btn choose-package" data-package="Professional">CHOOSE PROFESSIONAL</button>
+</div>
+<div class="card">
+<h3>BUSINESS</h3>
+<div class="price">€69 <span>/ month</span></div>
+<ul>
+<li>Everything in Professional</li>
+<li>Advanced dashboard</li>
+<li>Customer management</li>
+<li>Reports and statistics</li>
+<li>Business automation</li>
+</ul>
+<button class="btn choose-package" data-package="Business">CHOOSE BUSINESS</button>
+</div>
+</div>
+</section>
 <section id="about">
 <h2>About NEXORA</h2>
 <p style="color:#aab5c8;line-height:1.8;max-width:700px;margin:auto">
 NEXORA DIGITAL is a digital solutions company focused on helping businesses move forward through technology, innovation and professional online experiences.
 </p>
 </section>
+<section id="order">
+<h2>Start Your Project</h2>
+<p class="subtitle">Tell us about your business and what you need. We will contact you.</p>
+<div class="form-box">
+<form id="orderForm">
+<div class="form-grid">
+<div class="field">
+<label>Full Name *</label>
+<input type="text" name="full_name" required placeholder="Your full name">
+</div>
+<div class="field">
+<label>Business Name</label>
+<input type="text" name="company_name" placeholder="Your business name">
+</div>
+<div class="field">
+<label>Email Address *</label>
+<input type="email" name="email" required placeholder="your@email.com">
+</div>
+<div class="field">
+<label>Phone Number</label>
+<input type="tel" name="phone" placeholder="+39 ...">
+</div>
+</div>
+<div class="field">
+<label>What service do you need? *</label>
+<select name="service" required>
+<option value="">Choose a service</option>
+<option>Business Website</option>
+<option>Booking System</option>
+<option>Business Platform</option>
+<option>Digital Automation</option>
+<option>Other / Custom Project</option>
+</select>
+</div>
+<div class="field">
+<label>Choose your package</label>
+<select name="package_name" id="packageSelect">
+<option value="">Not sure yet</option>
+<option>Basic</option>
+<option>Professional</option>
+<option>Business</option>
+<option>Custom Project</option>
+</select>
+</div>
+<div class="field">
+<label>Tell us about your project</label>
+<textarea name="message" placeholder="Describe what you need for your business..."></textarea>
+</div>
 
-<section id="contact">
-<h2>Let's Work Together</h2>
-<p style="color:#aab5c8">Ready to take your business to the next level?</p>
-<a class="btn" href="mailto:leshipreni@gmail.com">Contact Us</a>
+SEND MY ORDER
+
+<p id="orderMessage"></p>
+</form>
+</div>
 </section>
-
-<footer>© 2026 NEXORA DIGITAL. All rights reserved.</footer>
+<footer>
+© 2026 NEXORA DIGITAL. All rights reserved.
+</footer>
+<script type="module">
+import { supabase } from "./app.js";
+const form = document.getElementById("orderForm");
+const message = document.getElementById("orderMessage");
+const button = document.getElementById("submitButton");
+const packageSelect = document.getElementById("packageSelect");
+document.querySelectorAll(".choose-package").forEach(btn => {
+    btn.addEventListener("click", () => {
+        packageSelect.value = btn.dataset.package;
+        document.getElementById("order").scrollIntoView({behavior:"smooth"});
+    });
+});
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    button.textContent = "SENDING...";
+    message.style.color = "#aab5c8";
+    message.textContent = "Sending your order...";
+    const data = new FormData(form);
+    const order = {
+        full_name: data.get("full_name").trim(),
+        company_name: data.get("company_name").trim() || null,
+        email: data.get("email").trim(),
+        phone: data.get("phone").trim() || null,
+        service: data.get("service"),
+        package_name: data.get("package_name") || null,
+        message: data.get("message").trim() || null
+    };
+    try {
+        const { error } = await supabase
+            .from("orders")
+            .insert([order]);
+        if (error) throw error;
+        message.style.color = "#45d483";
+        message.textContent = "Your order has been submitted successfully! We will contact you soon.";
+        form.reset();
+    } catch (error) {
+        message.style.color = "#ff7777";
+        message.textContent = "Something went wrong: " + error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "SEND MY ORDER";
+    }
+});
+</script>
 </body>
 </html>
