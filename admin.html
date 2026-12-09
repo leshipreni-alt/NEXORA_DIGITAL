@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA DIGITAL | ADMIN</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#080e19;color:white;min-height:100vh}
+.login{max-width:400px;margin:100px auto;padding:30px;background:#111c2e;border-radius:15px}
+h1{color:#43a5ff;margin-bottom:10px}
+input,button{width:100%;padding:13px;margin-top:12px;border-radius:7px;border:0}
+input{background:#202d40;color:white}
+button{background:#1688ed;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#086ac3}
+#dashboard{display:none;padding:25px;max-width:1200px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+header button{width:auto;padding:10px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:25px}
+.card{background:#111c2e;padding:22px;border-radius:12px}
+.card h2{color:#43a5ff;font-size:30px;margin-top:12px}
+section{background:#111c2e;padding:22px;border-radius:12px;margin-bottom:20px}
+h3{margin-bottom:15px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.form button{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #29384d}
+th{color:#43a5ff}
+.table-wrap{overflow-x:auto}
+#message{margin-top:12px;color:#ffb36b}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}header button{width:100%}}
+</style>
+</head>
+
+<body>
+
+<div class="login" id="login">
+<h1>NEXORA DIGITAL</h1>
+<p>Administrator Login</p>
+
+<form id="loginForm">
+<input id="email" type="email" placeholder="Email" required>
+<input id="password" type="password" placeholder="Password" required>
+<button type="submit">HYR NË PANEL</button>
+</form>
+
+<p id="message"></p>
+</div>
+
+<div id="dashboard">
+
+<header>
+<div>
+<h1>NEXORA DIGITAL</h1>
+<p>Administrator Dashboard</p>
+</div>
+<button id="logout">DIL NGA LLOGARIA</button>
+</header>
+
+<div class="cards">
+<div class="card">
+<p>Klientët</p>
+<h2 id="clientCount">0</h2>
+</div>
+<div class="card">
+<p>Website aktive</p>
+<h2 id="websiteCount">0</h2>
+</div>
+<div class="card">
+<p>Abonime</p>
+<h2 id="subscriptionCount">0</h2>
+</div>
+<div class="card">
+<p>Të ardhura mujore</p>
+<h2 id="revenue">€0</h2>
+</div>
+</div>
+
+<section>
+<h3>Shto klient të ri</h3>
+
+<form id="clientForm" class="form">
+<input id="clientName" placeholder="Emri i klientit" required>
+<input id="companyName" placeholder="Emri i biznesit">
+<input id="clientEmail" type="email" placeholder="Email">
+<input id="clientPhone" placeholder="Telefoni">
+<button type="submit">SHTO KLIENTIN</button>
+</form>
+<p id="clientMessage"></p>
+</section>
+
+<section>
+<h3>Klientët e regjistruar</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Emri</th>
+<th>Biznesi</th>
+<th>Email</th>
+<th>Telefoni</th>
+<th>Statusi</th>
+</tr>
+</thead>
+<tbody id="clientsTable"></tbody>
+</table>
+</div>
+</section>
+
+</div>
+
+<script type="module">
+import { supabase } from "./app.js";
+
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    message.textContent = "Duke u lidhur...";
+
+    const { error } = await supabase.auth.signInWithPassword({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+    });
+
+    if (error) {
+        message.textContent = "Gabim: " + error.message;
+        return;
+    }
+
+    await checkSession();
+});
+
+async function checkSession() {
+    const { data } = await supabase.auth.getSession();
+
+    if (data.session) {
+        login.style.display = "none";
+        dashboard.style.display = "block";
+        await loadDashboard();
+    } else {
+        login.style.display = "block";
+        dashboard.style.display = "none";
+    }
+}
+
+document.getElementById("logout").addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    location.reload();
+});
+
+async function loadDashboard() {
+    const [clients, websites, subscriptions] = await Promise.all([
+        supabase.from("clients").select("*"),
+        supabase.from("websites").select("*"),
+        supabase.from("subscriptions").select("*").eq("status", "active")
+    ]);
+
+    if (clients.error || websites.error || subscriptions.error) {
+        alert("Gabim gjatë ngarkimit të të dhënave.");
+        return;
+    }
+
+    document.getElementById("clientCount").textContent = clients.data.length;
+    document.getElementById("websiteCount").textContent = websites.data.length;
+    document.getElementById("subscriptionCount").textContent = subscriptions.data.length;
+
+    const revenue = subscriptions.data.reduce(
+        (total, item) => total + Number(item.monthly_price || 0), 0
+    );
+
+    document.getElementById("revenue").textContent =
+        "€" + revenue.toFixed(2);
+
+    const tbody = document.getElementById("clientsTable");
+    tbody.innerHTML = "";
+
+    clients.data.forEach(client => {
+        const row = document.createElement("tr");
+
+        [client.name, client.company_name, client.email,
+         client.phone, client.status].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "-";
+            row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+    });
+}
+
+document.getElementById("clientForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const result = await supabase.from("clients").insert({
+        name: document.getElementById("clientName").value.trim(),
+        company_name: document.getElementById("companyName").value.trim(),
+        email: document.getElementById("clientEmail").value.trim(),
+        phone: document.getElementById("clientPhone").value.trim()
+    });
+
+    const output = document.getElementById("clientMessage");
+
+    if (result.error) {
+        output.textContent = "Gabim: " + result.error.message;
+        return;
+    }
+
+    output.textContent = "Klienti u shtua me sukses!";
+    e.target.reset();
+    await loadDashboard();
+});
+
+checkSession();
+</script>
+
+</body>
+</html>
