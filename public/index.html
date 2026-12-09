@@ -201,28 +201,21 @@ SEND MY ORDER
 <footer>
 © 2026 NEXORA DIGITAL. All rights reserved.
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (function(){
+const SUPABASE_URL = "https://bimxszvurtxkorsjpsbc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_K0Uob8QJeGkrCNynGBTnjw_tYMdxWiR";
 const form = document.getElementById("orderForm");
-const message = document.getElementById("orderMessage");
 const button = document.getElementById("submitButton");
+const message = document.getElementById("orderMessage");
 const packageSelect = document.getElementById("packageSelect");
 function showMessage(text,type){
     message.textContent = text;
     message.className = type;
 }
-if(!window.supabase){
-    showMessage("Connection error. Please refresh the page.","error");
-    return;
-}
-const db = window.supabase.createClient(
-    "https://bimxszvurtxkorsjpsbc.supabase.co",
-    "sb_publishable_K0Uob8QJeGkrCNynGBTnjw_tYMdxWiR"
-);
 document.querySelectorAll(".choose-package").forEach(function(btn){
     btn.addEventListener("click",function(){
-        packageSelect.value = btn.dataset.package;
+        packageSelect.value = this.dataset.package;
         document.getElementById("order").scrollIntoView({
             behavior:"smooth"
         });
@@ -236,19 +229,32 @@ form.addEventListener("submit",async function(e){
     showMessage("Sending your order...","");
     const data = new FormData(form);
     const order = {
-        full_name:String(data.get("full_name") || "").trim(),
-        company_name:String(data.get("company_name") || "").trim() || null,
-        email:String(data.get("email") || "").trim(),
-        phone:String(data.get("phone") || "").trim() || null,
-        service:String(data.get("service") || ""),
-        package_name:String(data.get("package_name") || "") || null,
-        message:String(data.get("message") || "").trim() || null
+        full_name: String(data.get("full_name") || "").trim(),
+        company_name: String(data.get("company_name") || "").trim() || null,
+        email: String(data.get("email") || "").trim(),
+        phone: String(data.get("phone") || "").trim() || null,
+        service: String(data.get("service") || ""),
+        package_name: String(data.get("package_name") || "") || null,
+        message: String(data.get("message") || "").trim() || null
     };
     try{
-        const {error} = await db
-            .from("orders")
-            .insert([order]);
-        if(error) throw error;
+        const response = await fetch(
+            SUPABASE_URL + "/rest/v1/orders",
+            {
+                method:"POST",
+                headers:{
+                    "apikey":SUPABASE_KEY,
+                    "Authorization":"Bearer " + SUPABASE_KEY,
+                    "Content-Type":"application/json",
+                    "Prefer":"return=minimal"
+                },
+                body:JSON.stringify(order)
+            }
+        );
+        if(!response.ok){
+            const errorText = await response.text();
+            throw new Error(errorText || "Could not submit order.");
+        }
         showMessage(
             "Your order has been submitted successfully! We will contact you soon.",
             "success"
